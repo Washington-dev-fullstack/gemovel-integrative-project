@@ -7,7 +7,7 @@ import {ligarFormulario, ligarMostrarSenha} from "../componentes/formulario.js";
 import {esconderFaixa, mostrarFaixa} from "../componentes/faixa.js";
 import {ir} from "../nucleo/enderecos.js";
 
-const SEM_CONEXAO = "Não deu para entrar agora. Confira a internet e tente de novo.";
+const SEM_CONEXAO = "Não conseguimos conectar. Confira a internet e tente de novo.";
 const parametros = new URLSearchParams(location.search);
 const form = document.querySelector("#form-entrar");
 const avisos = document.querySelector("[data-entrar-avisos]");

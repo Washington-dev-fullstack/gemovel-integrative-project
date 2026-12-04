@@ -244,7 +244,7 @@ async function carregar() {
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
     rolagem.querySelector(":scope > .esqueleto")?.remove();
-    erro(pagina, {mensagem: "Não deu para carregar a agenda.", tentarDeNovo: carregar});
+    erro(pagina, {mensagem: "Não conseguimos carregar a agenda.", tentarDeNovo: carregar});
   } finally {
     if (meu === pedido) pagina.removeAttribute("aria-busy");
   }

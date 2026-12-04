@@ -197,7 +197,7 @@ async function carregar() {
     desenhar();
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(area, {mensagem: "Não deu para carregar as tarefas.", tentarDeNovo: carregar});
+    erro(area, {mensagem: "Não conseguimos carregar as tarefas.", tentarDeNovo: carregar});
   } finally {
     if (meu === pedido) area.removeAttribute("aria-busy");
   }

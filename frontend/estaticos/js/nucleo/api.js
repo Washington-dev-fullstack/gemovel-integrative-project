@@ -2,7 +2,7 @@
 
 import {modoDemo} from "./enderecos.js";
 
-const SEM_SERVIDOR = "Não deu para falar com o servidor. Confira a internet e tente de novo.";
+const SEM_SERVIDOR = "Não conseguimos falar com o servidor. Confira a internet e tente de novo.";
 const ERRO_NOSSO = "Algo deu errado do nosso lado. Tente de novo.";
 const ESPERA_MAXIMA = 15000;
 

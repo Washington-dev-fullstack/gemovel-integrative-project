@@ -242,7 +242,7 @@ async function carregar({forcar = false} = {}) {
     destaque = null;
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(area, {mensagem: "Não deu para carregar as reservas.", tentarDeNovo: () => carregar({forcar: true})});
+    erro(area, {mensagem: "Não conseguimos carregar as reservas.", tentarDeNovo: () => carregar({forcar: true})});
   } finally {
     if (meu === pedido) area.removeAttribute("aria-busy");
   }
@@ -358,7 +358,7 @@ async function carregarHospedes() {
     esconderFaixa(areaHospedes);
     desenharHospedes();
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaHospedes, {mensagem: "Não deu para carregar os hóspedes.", tentarDeNovo: carregarHospedes});
+    if (falha?.status !== 401) erro(areaHospedes, {mensagem: "Não conseguimos carregar os hóspedes.", tentarDeNovo: carregarHospedes});
   }
 }
 

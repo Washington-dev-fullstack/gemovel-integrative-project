@@ -56,7 +56,7 @@ test("401 fora do login avisa uma vez; 401 do /api/sessao não avisa", async () 
 test("sem resposta vira ErroApi com status 0", async () => {
   responder(() => { throw new TypeError("Failed to fetch"); });
   await assert.rejects(api.get("/api/imoveis"), (e) =>
-    e instanceof ErroApi && e.status === 0 && e.mensagem === "Não deu para falar com o servidor. Confira a internet e tente de novo.");
+    e instanceof ErroApi && e.status === 0 && e.mensagem === "Não conseguimos falar com o servidor. Confira a internet e tente de novo.");
 });
 
 test("resposta sem JSON vira o erro genérico", async () => {

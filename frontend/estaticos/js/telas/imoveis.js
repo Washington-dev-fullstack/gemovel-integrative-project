@@ -76,13 +76,13 @@ function visiveis(f, ignorar = null) {
 
 // Filtros.
 
-const filtroProntidao = ligarFiltro(document.querySelector('[data-filtro="prontidao"]'), {rotulo: "Prontidão", montar: montarProntidao});
+const filtroProntidao = ligarFiltro(document.querySelector('[data-filtro="prontidao"]'), {rotulo: "Situação", montar: montarProntidao});
 const filtroCidade = ligarFiltro(botaoCidade, {rotulo: "Cidade", montar: montarCidade});
 
 function montarProntidao(painel) {
   const f = filtros();
   const base = visiveis(f, "prontidao").filter((i) => i.ativo);
-  renderizar(painel, html`${escolhas({nome: "prontidao", legenda: "Prontidão", marcadas: f.prontidao,
+  renderizar(painel, html`${escolhas({nome: "prontidao", legenda: "Situação", marcadas: f.prontidao,
     opcoes: Object.entries(PRONTIDAO).map(([valor, rotulo]) => ({valor, rotulo, contagem: base.filter((i) => i.prontidao.estado === valor).length}))})}
     <div class="painel-filtro__rodape"><button type="button" class="botao botao--fantasma botao--sm" data-todas>Todas</button></div>`);
   painel.querySelector("fieldset").addEventListener("change", () => {
@@ -140,7 +140,7 @@ function cartao(i) {
     </div>
     <p class="cartao-imovel__local"><span class="numero">${i.codigo}</span> · ${localDoImovel(i)}</p>
     <div>${prontidaoDe(i)}</div>
-    ${i.ativo ? medidorDeOcupacao(i) : ""}
+    ${i.ativo ? medidorDeOcupacao(i, {comNome: true}) : ""}
     <p class="cartao-imovel__proxima">${proxima
       ? html`Próxima entrada · <span class="numero">${proxima.dia}</span><br><span class="numero">${proxima.hora}</span> · <span class="cartao-imovel__hospede">${proxima.hospede}</span>`
       : i.ativo ? "Sem próxima entrada" : "Fora das novas reservas"}</p>
@@ -177,7 +177,7 @@ function desenhar() {
     ? html`<div class="tabela-cartao"><table class="tabela">
         <caption class="visualmente-oculto">Imóveis</caption>
         <thead><tr><th scope="col">Código</th><th scope="col">Nome</th><th scope="col" class="coluna-p2">Bairro, cidade</th>
-          <th scope="col" data-alinhar="direita">Diária</th><th scope="col">Prontidão</th><th scope="col">Próx. entrada</th>
+          <th scope="col" data-alinhar="direita">Diária</th><th scope="col">Situação</th><th scope="col">Próxima entrada</th>
           <th scope="col" class="coluna-p3">Ocupação ${mesCurto}</th><th scope="col"><span class="visualmente-oculto">Ações</span></th></tr></thead>
         <tbody>${lista.map(linha)}</tbody></table></div>`
     : html`<ul class="grade-imoveis" role="list">${lista.map(cartao)}</ul>`);
@@ -199,7 +199,7 @@ async function carregar({forcar = false} = {}) {
     desenhar();
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(area, {mensagem: "Não deu para carregar os imóveis.", tentarDeNovo: () => carregar({forcar: true})});
+    erro(area, {mensagem: "Não conseguimos carregar os imóveis.", tentarDeNovo: () => carregar({forcar: true})});
   } finally {
     if (meu === pedido) area.removeAttribute("aria-busy");
   }

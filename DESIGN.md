@@ -5,7 +5,7 @@
 - **Situação:** v0.5, aprovada em 4 dez 2026. Maturidade **L1**: este arquivo é a fonte da verdade para desenhar e construir a interface. Quando um valor mudar aqui, mude também nos tokens, e vice-versa.
 - **Valores:** todos provisórios; podem mudar quando as telas reais forem construídas e testadas com a equipe. Saíram dos protótipos descartáveis em `design/exploracoes/` (pôster Lapidado em `index.html`; painel e agenda em `admin.html`) e foram consolidados aqui. O que mudou na consolidação está no Apêndice A; o que o passe premium da v0.4 mudou, no Apêndice B; o que a v0.5 mudou na tipografia e nos textos, no Apêndice C.
 - **Tokens em código:** `frontend/estaticos/css/tokens.css` (v0.5). O `design/exploracoes/tokens.css` ficou como registro da v0.3, só para os protótipos. Folha visual, com o contraste medido ao vivo: `design/exploracoes/sistema.html`.
-- **Histórico:** v0 (5 nov 2026): primeira versão, consolidada dos protótipos e testada na folha visual nos dois temas, nos três níveis de efeito e de 375 a 1440px de largura. v0.1 (7 nov 2026): componentes dos lotes A e B especificados e aprovados (Seção 4); no celular, tocar abre o detalhe e a busca vira um botão (Seção 8); ícones e busca no celular saem das perguntas em aberto (Seção 9). v0.2 (7 nov 2026): telas web do admin aprovadas (`design/telas/web-admin.md`): o modelo das listas e detalhes, as variantes da Busca, do Seletor de período e do Campo, e um estado a menos para desenhar (Seção 4); "Atrasada" sai das perguntas em aberto, resolvida pela regra R7 do banco (Seção 9). v0.3 (8 nov 2026): arquitetura do front-end aprovada (`docs/superpowers/specs/2026-11-08-front-end-design.md`): as fontes ficam no próprio servidor, em `.woff2` com o subconjunto latino (Seção 3), e a hospedagem sai das perguntas em aberto (Seção 9). v0.4 (11 nov 2026): passe premium a partir das referências Taste Skill, Transitions.dev, React Bits e Henrietta Said: neutros quase sem violeta, vidro só no que flutua, menos cartões, prisma só na identidade, movimento mais curto, microinterações novas, luz que segue o ponteiro e a tela Entrar como o momento da marca (Apêndice B). v0.5 (4 dez 2026): a Newsreader substitui a Bodoni nos títulos, com o tamanho óptico automático, porque os filetes finos da Bodoni sumiam no celular; os títulos de grupo do app da equipe saem da caixa alta em mono (Seção 3 e Apêndice C).
+- **Histórico:** v0 (5 nov 2026): primeira versão, consolidada dos protótipos e testada na folha visual nos dois temas, nos três níveis de efeito e de 375 a 1440px de largura. v0.1 (7 nov 2026): componentes dos lotes A e B especificados e aprovados (Seção 4); no celular, tocar abre o detalhe e a busca vira um botão (Seção 8); ícones e busca no celular saem das perguntas em aberto (Seção 9). v0.2 (7 nov 2026): telas web do admin aprovadas (`design/telas/web-admin.md`): o modelo das listas e detalhes, as variantes da Busca, do Seletor de período e do Campo, e um estado a menos para desenhar (Seção 4); "Atrasada" sai das perguntas em aberto, resolvida pela regra R7 do banco (Seção 9). v0.3 (8 nov 2026): arquitetura do front-end aprovada (`docs/superpowers/specs/2026-11-08-front-end-design.md`): as fontes ficam no próprio servidor, em `.woff2` com o subconjunto latino (Seção 3), e a hospedagem sai das perguntas em aberto (Seção 9). v0.4 (11 nov 2026): passe premium a partir das referências Taste Skill, Transitions.dev, React Bits e Henrietta Said: neutros quase sem violeta, vidro só no que flutua, menos cartões, prisma só na identidade, movimento mais curto, microinterações novas, luz que segue o ponteiro e a tela Entrar como o momento da marca (Apêndice B). v0.5 (4 dez 2026): a Newsreader substitui a Bodoni nos títulos, com o tamanho óptico automático, porque os filetes finos da Bodoni sumiam no celular; os títulos de grupo do app da equipe saem da caixa alta em mono (Seção 3); linguagem simples nos textos, com regras para erros, números, filtros e cabeçalhos (Seção 11 e Apêndice C).
 
 ---
 
@@ -284,7 +284,7 @@ Esta seção é o índice. As regras comuns a todas as peças (estados, tamanhos
 | Agenda | ferramentas, linha do tempo, legenda | protótipo |
 | Listas e detalhes do admin | reservas (com a aba Hóspedes), imóveis e o detalhe do imóvel, tarefas (lista por dia; o quadro por estado fica para depois), equipe e entrar | especificado: `design/telas/web-admin.md` |
 | App da equipe | saudação, tarefas do dia, detalhe da tarefa | planejado: seções do celular, no fim |
-| Entrar | tela dividida. À esquerda, o palco da marca: a etiqueta "Gestão de temporada" numa caixa sobre "Gemóvel" em `display-xl`, gemas facetadas flutuando com paralaxe do ponteiro, um brilho que passa pelo nome uma vez e uma faixa corrida fina embaixo ("Entrada 15:00 · Saída 11:00 · Limpeza entre estadias · Reservas sem conflito"). À direita, o formulário num painel sólido. No celular, o palco vira uma faixa curta com o nome, e o formulário vem embaixo | especificado: `design/telas/web-admin.md` §3 |
+| Entrar | tela dividida. À esquerda, o palco da marca: a etiqueta "Aluguel por temporada" numa caixa sobre "Gemóvel" em `display-xl` e, logo abaixo, a frase "Reservas, limpeza e equipe no mesmo lugar.", gemas facetadas flutuando com paralaxe do ponteiro, um brilho que passa pelo nome uma vez e uma faixa corrida fina embaixo ("Entrada 15:00 · Saída 11:00 · Limpeza entre estadias · Reservas sem conflito"). À direita, o formulário num painel sólido. No celular, o palco vira uma faixa curta (160px ou mais) com o nome e a frase, e o formulário vem embaixo | especificado: `design/telas/web-admin.md` §3 |
 | Página 404 | uma gema rachada, "Esta página ainda não foi lapidada." e o link para o próprio painel | especificado |
 
 ### Estados que faltam desenhar
@@ -537,14 +537,19 @@ Laços: pulso do "ao vivo" 2,4s; anel das gemas em andamento/atrasada 2,2s; na t
 | limpeza · manutenção | job, OS, chamado | são as tarefas |
 | equipe; a pessoa pelo nome | funcionário, colaborador | "Cida está limpando" |
 | pendente · em andamento · concluída · atrasada | a fazer, fazendo, feito, done | estados da tarefa |
-| limpando · pronto | liberado, ok | prontidão do imóvel para a próxima entrada |
+| limpando · pronto | liberado, ok | situação do imóvel para a próxima entrada |
 
 **Microtexto:**
+- **Linguagem simples** (ISO 24495-1): frase curta, palavra comum, voz ativa.
 - **Maiúsculas:** só no início da frase ("Nova reserva", "Visão geral").
 - **Botões:** verbo no imperativo + objeto ("Salvar reserva", "Começar limpeza", "Concluir limpeza"). Nada de "OK", "Sim" ou "Enviar".
-- **Erros:** dizem o que aconteceu e como resolver, sem culpar a pessoa. Exemplos: "A saída precisa ser depois da entrada."; "Essas datas batem com a reserva de Mariana (5–8 nov). Escolha outras datas."
+- **Erros:** dizem o que aconteceu e como resolver, sem culpar a pessoa, na voz do sistema: "Não conseguimos carregar a agenda.", nunca "Não deu para carregar a agenda." (o "nós" já aparece em "Algo deu errado do nosso lado"). Exemplos: "A saída precisa ser depois da entrada."; "Essas datas batem com a reserva de Mariana (5–8 nov). Escolha outras datas."
 - **Vazio:** diz o que é e qual a primeira ação. Exemplo: "Nenhuma reserva neste mês. Arraste numa linha da agenda ou use Nova reserva."
 - **Confirmação:** prefira desfazer a perguntar ("Reserva excluída." + "Desfazer").
+- **Número com nome visível:** "23% de ocupação", não "23%" sozinho; a dica de passar o mouse não existe no toque. Na tabela, o cabeçalho já dá o nome.
+- **Filtro com vários valores:** diz quais são ou que são escolhas ("Em curso e Futura", "3 escolhidos"), nunca só "3".
+- **Cabeçalhos sem abreviação** quando couber ("Próxima entrada", não "Próx. entrada").
+- **Sem travessão (—):** vírgula, dois-pontos ou ponto.
 - **Datas e números:** "qua, 5 nov"; intervalos "5–8 nov"; horas "15:00"; "hoje" e "amanhã" quando ajudar; "R$ 12.340"; "78%".
 - **Inclusão:** evite flexão de gênero quando der ("Boas-vindas", "Bom dia, Cida", "Quem vai limpar").
 - **Leitor de tela:**
@@ -588,7 +593,7 @@ Referências: Taste Skill, Transitions.dev, React Bits e Henrietta Said (Seção
 
 ## Apêndice C — O que a v0.5 mudou (tipografia e textos, 4 dez 2026)
 
-Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Onde a Parte 1, os apêndices anteriores ou `design/telas/` ainda falarem em Bodoni, tamanho óptico fixo ou títulos de grupo em mono, vale esta versão.
+Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Onde a Parte 1, os apêndices anteriores ou `design/telas/` ainda falarem em Bodoni, tamanho óptico fixo, títulos de grupo em mono ou nos textos que a tabela abaixo troca, vale esta versão.
 
 | Antes (v0.4) | Agora (v0.5) | Por quê |
 |---|---|---|
@@ -597,3 +602,5 @@ Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Ond
 | o "Gemóvel" de 18px no topo do app da equipe, contra a regra dos 28px | a regra admite o nome a partir de 18px; os títulos continuam a partir de 28px | o nome é marca, não título; os outros usos pequenos seguem proibidos |
 | títulos de grupo do app da equipe em Geist Mono de 11px, caixa alta | Geist 600 de 13px, sem caixa alta, em `color-text-muted` | caixa alta pequena é o que mais custa a ler no celular |
 | classe `.enfase` (itálico 400) | sai | nenhuma tela a usava, e o arquivo novo não tem itálico |
+| erros "Não deu para carregar a agenda."; filtros só com o número ("Estado: 3"); "23%" sozinho no cartão; "Prontidão"; "Próx. entrada" | "Não conseguimos carregar a agenda."; "Estado: Sem canceladas", "Imóvel: 2 escolhidos"; "23% de ocupação"; "Situação"; "Próxima entrada"; mensagens da API que dizem como resolver ("E-mail ou senha incorretos. Confira e tente de novo.") | linguagem simples (ISO 24495-1): frase curta, palavra comum, voz do sistema; a dica de passar o mouse não existe no toque |
+| tela Entrar: o selo "Gestão de temporada" e nada que diga o que o sistema faz | o selo "Aluguel por temporada" e a frase "Reservas, limpeza e equipe no mesmo lugar." abaixo do nome | quem chega entende o que é o Gemóvel antes de entrar |

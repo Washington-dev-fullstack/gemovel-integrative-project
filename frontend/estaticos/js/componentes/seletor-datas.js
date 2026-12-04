@@ -311,7 +311,7 @@ export function seletorDatas(campo, {imovelId = null, ignorarReserva = null, ent
     } catch {
       if (meu !== pedido) return;
       reservasDaConta = null;
-      Object.assign(estado, {reservas: [], bloqueios: [], aviso: "Não deu para carregar as noites ocupadas."});
+      Object.assign(estado, {reservas: [], bloqueios: [], aviso: "Não conseguimos carregar as noites ocupadas."});
     }
     estado.noites = noitesOcupadas(estado.reservas, estado.bloqueios, ignorarReserva);
     atualizar();

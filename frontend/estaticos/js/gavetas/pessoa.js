@@ -43,7 +43,7 @@ export function desativarPessoa(pessoa, {esconder = () => {}, mostrar = () => {}
   const envio = adiarEnvio(({keepalive}) => api.post(`/api/funcionarios/${pessoa.id}/desativar`, {}, {keepalive})
     .then(depois, (erro) => {
       mostrar();
-      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para desativar o acesso.");
+      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos desativar o acesso.");
     }));
   avisar(fraseDoDesativar(pessoa), {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();
@@ -57,7 +57,7 @@ export async function reativarPessoa(pessoa, {depois = () => {}} = {}) {
     avisar(`Acesso de ${primeiroNome(salva.nome)} reativado.`);
     depois(salva);
   } catch (erro) {
-    if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para reativar o acesso.");
+    if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos reativar o acesso.");
   }
 }
 

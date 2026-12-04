@@ -148,7 +148,7 @@ export function buscaNoFormulario(campo, {buscar, rotular, criar = null, semResu
         if (meu === pedido) {
           limparErro(entrada);
           mostrar([], termo);
-          leitor.textContent = "Não deu para buscar agora.";
+          leitor.textContent = "Não conseguimos buscar agora.";
         }
       } finally {
         if (meu === pedido) delete campo.dataset.buscando;
@@ -304,9 +304,9 @@ export function ligarBuscaGeral(gatilho) {
     } catch {
       if (meu !== pedido) return;
       // As ações que combinam continuam à mão.
-      desenhar(gruposDaBusca({}, termo), termo, {mensagem: html`Não deu para buscar agora.
+      desenhar(gruposDaBusca({}, termo), termo, {mensagem: html`Não conseguimos buscar agora.
         <button type="button" class="link" data-tentar>Tentar de novo</button>`});
-      leitor.textContent = "Não deu para buscar agora.";
+      leitor.textContent = "Não conseguimos buscar agora.";
     } finally {
       if (meu === pedido) delete painel.dataset.buscando;
     }

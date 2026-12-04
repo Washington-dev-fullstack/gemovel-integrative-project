@@ -20,7 +20,7 @@ export function excluirHospede(hospede, {esconder = () => {}, mostrar = () => {}
   const envio = adiarEnvio(({keepalive}) => api.delete(`/api/hospedes/${hospede.id}`, {keepalive})
     .then(depois, (erro) => {
       mostrar();
-      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para excluir o cadastro.");
+      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos excluir o cadastro.");
     }));
   avisar(`Cadastro de ${hospede.nome} excluído.`, {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();

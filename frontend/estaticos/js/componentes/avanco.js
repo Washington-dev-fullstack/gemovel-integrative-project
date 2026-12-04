@@ -9,7 +9,7 @@ import {avisar} from "./aviso.js";
 import {esconderFaixa, mostrarFaixa} from "./faixa.js";
 import {umEnvioPorVez} from "./formulario.js";
 
-const SEM_INTERNET = "Não deu para salvar. Confira a internet.";
+const SEM_INTERNET = "Não conseguimos salvar. Confira a internet.";
 
 // Sem resposta do servidor, a frase da internet; a recusa dele vem no campo status ou na mensagem.
 const fraseDoErro = (erro) => (erro?.status === 0 ? SEM_INTERNET : erro?.campos?.status ?? erro?.mensagem ?? SEM_INTERNET);
