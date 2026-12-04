@@ -75,7 +75,7 @@ class Validador:
             return valor
         valor = valor.lower()
         if not _EMAIL.match(valor):
-            self.erro(campo, "E-mail inválido.")
+            self.erro(campo, "Use um e-mail completo, como nome@exemplo.com.")
         return valor
 
     def opcao(self, campo, valor, enumeracao):

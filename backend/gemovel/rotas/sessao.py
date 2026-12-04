@@ -13,7 +13,7 @@ from gemovel.rotas.formato_json import usuario_json
 
 bp = Blueprint("sessao", __name__, url_prefix="/api")
 
-SENHA_NAO_CONFERE = "E-mail ou senha não conferem."
+SENHA_NAO_CONFERE = "E-mail ou senha incorretos. Confira e tente de novo."
 ACESSO_DESATIVADO = "Este acesso foi desativado. Fale com quem administra o Gemóvel."
 
 # Conferido quando o e-mail não existe: a resposta leva o mesmo tempo de uma senha errada,

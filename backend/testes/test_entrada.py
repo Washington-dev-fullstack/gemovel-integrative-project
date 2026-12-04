@@ -37,7 +37,7 @@ class TestEntrada(unittest.TestCase):
             ler.conferir()
         self.assertEqual(c.exception.campos, {
             "a": "Número inválido.", "b": "Número inválido.", "c": "Valor inválido.",
-            "d": "Data inválida.", "e": "Horário inválido.", "f": "Data inválida.",
+            "d": "Data inválida.", "e": "Use um horário como 15:00.", "f": "Data inválida.",
             "g": "Valor inválido.", "h": "Valor inválido."})
 
     def test_corpo_precisa_ser_um_objeto_json(self):

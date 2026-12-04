@@ -160,9 +160,11 @@ class Tarefa:
         """Volta a última mudança de estado, `registro`: só quem a fez, até 10 segundos depois, e só
         de em andamento ou concluída. Volta ao estado anterior; voltando a pendente, o início some."""
         if (registro is None or registro.tarefa_id != self._id or registro.usuario_id != por.id
-                or agora - registro.registrado_em > PRAZO_PARA_DESFAZER or registro.status_novo is not self._status
+                or registro.status_novo is not self._status
                 or self._status not in (StatusTarefa.EM_ANDAMENTO, StatusTarefa.CONCLUIDA)):
             _recusar("Não dá mais para desfazer.")
+        if agora - registro.registrado_em > PRAZO_PARA_DESFAZER:
+            _recusar("O tempo para desfazer acabou.")
         self._status = registro.status_anterior
         self._concluida_em = None
         if self._status is StatusTarefa.PENDENTE:

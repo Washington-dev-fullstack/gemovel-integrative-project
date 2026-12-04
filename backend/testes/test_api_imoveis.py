@@ -102,10 +102,10 @@ class TestImoveisIndicadores(CasoApi):
         primeira = self.reserva_futura(id, 10)
         self.reserva_futura(id, 20)
         self.confere_erro(self.cliente.post(f"/api/imoveis/{id}/desativar", json={}), 409,
-                          mensagem="Há 2 reservas futuras neste imóvel.")
+                          mensagem="Há 2 reservas futuras neste imóvel. Cancele essas reservas antes de desativar.")
         executar("DELETE FROM reserva WHERE id = %s", (primeira,))
         self.confere_erro(self.cliente.post(f"/api/imoveis/{id}/desativar", json={}), 409,
-                          mensagem="Há 1 reserva futura neste imóvel.")
+                          mensagem="Há 1 reserva futura neste imóvel. Cancele essa reserva antes de desativar.")
         self.assertTrue(self.cliente.get(f"/api/imoveis/{id}").get_json()["ativo"])
 
     def test_desativar_e_reativar(self):

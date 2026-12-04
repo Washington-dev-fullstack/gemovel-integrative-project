@@ -19,7 +19,7 @@ import {ir} from "../nucleo/enderecos.js";
 // O nome do tipo e a janela de horário moram no núcleo, que o app da equipe também usa.
 export {TIPOS, horarioDaTarefa};
 
-// A recusa do servidor vem no campo status ("Não dá mais para desfazer."); o resto, na mensagem.
+// A recusa do servidor vem no campo status ("O tempo para desfazer acabou."); o resto, na mensagem.
 const fraseDoErro = (erro, padrao) => erro?.campos?.status ?? erro?.mensagem ?? padrao;
 
 /** Marcar como (R5): manda na hora, e o aviso dá 10s para Desfazer, que volta a última mudança. */

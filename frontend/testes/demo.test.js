@@ -43,7 +43,9 @@ const entrar = (s, email) => s.responder("POST", "/api/sessao", {email, senha: "
 
 test("demo: Entrar aceita qualquer senha das contas de exemplo e recusa o resto", () => {
   const s = servidor();
-  assert.equal(s.responder("POST", "/api/sessao", {email: "x@y.com", senha: "1"}).status, 401);
+  const recusada = s.responder("POST", "/api/sessao", {email: "x@y.com", senha: "1"});
+  assert.equal(recusada.status, 401);
+  assert.equal(recusada.corpo.erro.mensagem, "E-mail ou senha incorretos. Confira e tente de novo.");
   assert.equal(s.responder("POST", "/api/sessao", {email: "marina@gemovel.test", senha: ""}).corpo.erro.campos.senha,
     "Preencha este campo.");
   const resposta = entrar(s, "Marina@gemovel.test");
@@ -112,11 +114,12 @@ test("demo: começar e desfazer em até 10s; depois disso, não dá mais", () =>
   const desfeita = s.responder("POST", "/api/tarefas/1/desfazer", {});
   assert.equal(desfeita.corpo.status, "pendente");
   assert.equal(desfeita.corpo.iniciada_em, null);
+  assert.equal(s.responder("POST", "/api/tarefas/1/desfazer", {}).corpo.erro.campos.status, "Não dá mais para desfazer.");
   s.responder("POST", "/api/tarefas/1/estado", {status: "em_andamento"});
   s.passar(11);
   const tarde = s.responder("POST", "/api/tarefas/1/desfazer", {});
   assert.equal(tarde.status, 422);
-  assert.equal(tarde.corpo.erro.campos.status, "Não dá mais para desfazer.");
+  assert.equal(tarde.corpo.erro.campos.status, "O tempo para desfazer acabou.");
 });
 
 test("demo: a equipe não conclui sem começar (409) nem reabre (R5)", () => {

@@ -85,7 +85,7 @@ class Leitor:
         return self._ler(campo, _DATA, date.fromisoformat, "Data inválida.")
 
     def horario(self, campo, padrao=None):
-        return self._ler(campo, _HORARIO, time.fromisoformat, "Horário inválido.", padrao)
+        return self._ler(campo, _HORARIO, time.fromisoformat, "Use um horário como 15:00.", padrao)
 
     def data_hora(self, campo):
         return self._ler(campo, _DATA_HORA, datetime.fromisoformat, "Data inválida.")

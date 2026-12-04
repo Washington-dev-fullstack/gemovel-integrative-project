@@ -132,8 +132,8 @@ def desativar(id):
         reservas, _ = _dados_dos_indicadores(conexao, agora, id, t)
         futuras = reservas_futuras(imovel, reservas, agora)
         if futuras:
-            raise Conflito(f"Há 1 reserva futura neste imóvel." if futuras == 1
-                           else f"Há {futuras} reservas futuras neste imóvel.")
+            raise Conflito("Há 1 reserva futura neste imóvel. Cancele essa reserva antes de desativar." if futuras == 1
+                           else f"Há {futuras} reservas futuras neste imóvel. Cancele essas reservas antes de desativar.")
         dao.mudar_ativo(id, False)
     return jsonify(_detalhe_json(conexao, ImovelDAO(conexao).buscar_por_id(id), agora))
 

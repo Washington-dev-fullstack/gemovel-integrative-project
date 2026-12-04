@@ -35,7 +35,7 @@ class TestSessao(CasoApi):
         for corpo in ({"email": "marina@gemovel.test", "senha": "senha-errada"},
                       {"email": "ninguem@gemovel.test", "senha": SENHA_DE_TESTE}):
             self.confere_erro(self.cliente.post("/api/sessao", json=corpo), 401,
-                              mensagem="E-mail ou senha não conferem.")
+                              mensagem="E-mail ou senha incorretos. Confira e tente de novo.")
 
     def test_login_sem_campos_da_422(self):
         self.confere_erro(self.cliente.post("/api/sessao", json={}), 422,

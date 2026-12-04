@@ -129,5 +129,5 @@ def _ler_num_hospedes(v, num_hospedes):
     elif isinstance(num_hospedes, bool) or not isinstance(num_hospedes, int):
         v.erro("num_hospedes", "Número inválido.")
     elif num_hospedes < 1:
-        v.erro("num_hospedes", "Use pelo menos 1 hóspede.")
+        v.erro("num_hospedes", "A reserva precisa de pelo menos 1 hóspede.")
     return num_hospedes

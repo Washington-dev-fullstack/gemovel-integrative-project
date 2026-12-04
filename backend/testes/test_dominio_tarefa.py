@@ -89,10 +89,10 @@ class TestTarefa(unittest.TestCase):
 
 
 class TestDesfazer(unittest.TestCase):
-    def recusa(self, tarefa, registro, por, agora):
+    def recusa(self, tarefa, registro, por, agora, frase="Não dá mais para desfazer."):
         with self.assertRaises(ErroValidacao) as c:
             tarefa.desfazer(registro, por, agora)
-        self.assertEqual(c.exception.campos, {"status": "Não dá mais para desfazer."})
+        self.assertEqual(c.exception.campos, {"status": frase})
 
     def test_desfazer_comecar_volta_a_pendente_sem_inicio(self):
         t, cida = nova_tarefa(funcionario_id=3), novo_funcionario()
@@ -118,7 +118,7 @@ class TestDesfazer(unittest.TestCase):
     def test_desfazer_depois_de_10s_recusa(self):
         t, cida = nova_tarefa(funcionario_id=3), novo_funcionario()
         h = t.iniciar(cida)
-        self.recusa(t, h, cida, h.registrado_em + timedelta(seconds=11))
+        self.recusa(t, h, cida, h.registrado_em + timedelta(seconds=11), frase="O tempo para desfazer acabou.")
         self.recusa(t, None, cida, h.registrado_em)  # sem registro nenhum, também não
 
     def test_desfazer_reabrir_recusa(self):

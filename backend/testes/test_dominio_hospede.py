@@ -16,7 +16,7 @@ class TestHospede(unittest.TestCase):
         with self.assertRaises(ErroValidacao) as c:
             Hospede(administrador_id=1, nome=None, email="carla@", documento="1" * 21)
         self.assertEqual(c.exception.campos, {"nome": "Preencha este campo.",
-                                              "email": "E-mail inválido.",
+                                              "email": "Use um e-mail completo, como nome@exemplo.com.",
                                               "documento": "Use até 20 caracteres."})
 
 

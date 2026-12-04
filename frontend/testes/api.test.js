@@ -43,7 +43,7 @@ test("401 fora do login avisa uma vez; 401 do /api/sessao não avisa", async () 
   let avisos = 0;
   const contar = () => { avisos += 1; };
   globalThis.addEventListener("gemovel:sessao-expirada", contar);
-  responder(() => erro(401, "E-mail ou senha não conferem."));
+  responder(() => erro(401, "E-mail ou senha incorretos. Confira e tente de novo."));
   await assert.rejects(api.post("/api/sessao", {email: "x", senha: "y"}), (e) => e.status === 401);
   assert.equal(avisos, 0);
   responder(() => erro(401, "Entre de novo para continuar."));

@@ -55,7 +55,7 @@ class TestReserva(unittest.TestCase):
     def test_validacao(self):
         casos = [(dict(data_saida=date(2026, 11, 7), num_hospedes=0),
                   {"data_saida": "A saída precisa ser depois da entrada.",
-                   "num_hospedes": "Use pelo menos 1 hóspede."}),
+                   "num_hospedes": "A reserva precisa de pelo menos 1 hóspede."}),
                  (dict(valor_total=Decimal("-1")), {"valor_total": "O total não pode ser negativo."})]
         for mudar, campos in casos:
             with self.assertRaises(ErroValidacao) as c:

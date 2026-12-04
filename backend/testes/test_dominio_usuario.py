@@ -42,7 +42,7 @@ class TestUsuario(unittest.TestCase):
             novo_admin(nome="", email="sem-arroba", telefone="1" * 21)
         self.assertEqual(c.exception.mensagem, "Confira os campos destacados.")
         self.assertEqual(c.exception.campos, {"nome": "Preencha este campo.",
-                                              "email": "E-mail inválido.",
+                                              "email": "Use um e-mail completo, como nome@exemplo.com.",
                                               "telefone": "Use até 20 caracteres."})
 
     def test_funcao_invalida(self):

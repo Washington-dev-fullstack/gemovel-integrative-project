@@ -64,7 +64,7 @@ class TestHospedes(CasoApi):
 
     def test_email_invalido_da_422(self):
         self.confere_erro(self.cliente.post("/api/hospedes", json={"nome": "X", "email": "x@"}), 422,
-                          {"email": "E-mail inválido."})
+                          {"email": "Use um e-mail completo, como nome@exemplo.com."})
 
 
     def criar(self, **dados):
