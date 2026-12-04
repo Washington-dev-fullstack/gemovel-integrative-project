@@ -12,15 +12,7 @@
   .minhas-tarefas__lista, .minhas-tarefas__grupo { display: grid; gap: var(--space-3); }
   .minhas-tarefas__concluidas > .cartao-tarefa { margin-top: var(--space-3); }
   .minhas-tarefas__lista { gap: var(--space-6); }
-  .minhas-tarefas__titulo-grupo {
-    margin: 0;
-    color: var(--color-text-subtle);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    font-weight: 500;
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-  }
+  .minhas-tarefas__titulo-grupo { margin: 0; color: var(--color-text-muted); font: 600 var(--text-sm)/1.4 var(--font-ui); }
   .minhas-tarefas__concluidas > summary { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; list-style: none; cursor: pointer; }
   .minhas-tarefas__concluidas > summary::-webkit-details-marker { display: none; }
 

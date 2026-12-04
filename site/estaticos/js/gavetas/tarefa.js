@@ -19,7 +19,7 @@ import {ir} from "../nucleo/enderecos.js";
 // O nome do tipo e a janela de horário moram no núcleo, que o app da equipe também usa.
 export {TIPOS, horarioDaTarefa};
 
-// A recusa do servidor vem no campo status ("Não dá mais para desfazer."); o resto, na mensagem.
+// A recusa do servidor vem no campo status ("O tempo para desfazer acabou."); o resto, na mensagem.
 const fraseDoErro = (erro, padrao) => erro?.campos?.status ?? erro?.mensagem ?? padrao;
 
 /** Marcar como (R5): manda na hora, e o aviso dá 10s para Desfazer, que volta a última mudança. */
@@ -27,7 +27,7 @@ export async function marcarTarefa(tarefa, novo, {depois = () => {}} = {}) {
   try {
     await api.post(`/api/tarefas/${tarefa.id}/estado`, {status: novo});
   } catch (erro) {
-    if (erro?.status !== 401) avisar(fraseDoErro(erro, "Não deu para mudar a tarefa."));
+    if (erro?.status !== 401) avisar(fraseDoErro(erro, "Não conseguimos mudar a tarefa."));
     return;
   }
   depois();
@@ -36,7 +36,7 @@ export async function marcarTarefa(tarefa, novo, {depois = () => {}} = {}) {
       await api.post(`/api/tarefas/${tarefa.id}/desfazer`, {});
       depois();
     } catch (erro) {
-      if (erro?.status !== 401) avisar(fraseDoErro(erro, "Não deu para desfazer."));
+      if (erro?.status !== 401) avisar(fraseDoErro(erro, "Não conseguimos desfazer."));
     }
   }}});
 }
@@ -48,7 +48,7 @@ export function excluirTarefa(tarefa, {esconder = () => {}, mostrar = () => {}, 
   const envio = adiarEnvio(({keepalive}) => api.delete(`/api/tarefas/${tarefa.id}`, {keepalive})
     .then(depois, (erro) => {
       mostrar();
-      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para excluir a tarefa.");
+      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos excluir a tarefa.");
     }));
   avisar("Tarefa excluída.", {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();

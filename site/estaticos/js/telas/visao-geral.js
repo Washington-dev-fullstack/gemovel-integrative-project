@@ -220,7 +220,7 @@ async function carregar() {
     desenhar();
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(painel, {mensagem: "Não deu para carregar a visão geral.", tentarDeNovo: carregar});
+    erro(painel, {mensagem: "Não conseguimos carregar a visão geral.", tentarDeNovo: carregar});
   } finally {
     if (meu === pedido) painel.removeAttribute("aria-busy");
   }
@@ -244,7 +244,7 @@ async function carregarAtividade() {
     renderizar(areaAtividade, atividade.length ? html`<ul class="atividade" role="list">${atividade.map(linhaDaAtividade)}</ul>`
       : html`<p class="hoje__vazio">Nenhuma mudança nas tarefas ainda.</p>`);
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaAtividade, {mensagem: "Não deu para carregar a atividade.", tentarDeNovo: carregarAtividade});
+    if (falha?.status !== 401) erro(areaAtividade, {mensagem: "Não conseguimos carregar a atividade.", tentarDeNovo: carregarAtividade});
   }
 }
 

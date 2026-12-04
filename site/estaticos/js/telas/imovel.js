@@ -113,7 +113,7 @@ async function carregarImovel() {
     return true;
   } catch (falha) {
     if (falha?.status === 404 || !id) naoEncontrado();
-    else if (falha?.status !== 401) erro(pagina, {mensagem: "Não deu para carregar o imóvel.", tentarDeNovo: recarregar});
+    else if (falha?.status !== 401) erro(pagina, {mensagem: "Não conseguimos carregar o imóvel.", tentarDeNovo: recarregar});
     return false;
   }
 }
@@ -154,7 +154,7 @@ async function carregarReservas() {
     esconderFaixa(areaReservas);
     desenharReservas();
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaReservas, {mensagem: "Não deu para carregar as reservas.", tentarDeNovo: carregarReservas});
+    if (falha?.status !== 401) erro(areaReservas, {mensagem: "Não conseguimos carregar as reservas.", tentarDeNovo: carregarReservas});
   }
 }
 
@@ -250,7 +250,7 @@ async function carregarTarefas({mais = false} = {}) {
     desenharTarefas();
     if (mais) areaTarefas.querySelectorAll(".linha__link")[antes]?.focus();
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaTarefas, {mensagem: "Não deu para carregar as tarefas.", tentarDeNovo: () => carregarTarefas({mais})});
+    if (falha?.status !== 401) erro(areaTarefas, {mensagem: "Não conseguimos carregar as tarefas.", tentarDeNovo: () => carregarTarefas({mais})});
   }
 }
 
@@ -303,7 +303,7 @@ async function carregarBloqueios() {
     esconderFaixa(areaDados);
     desenharDados();
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaDados, {mensagem: "Não deu para carregar os bloqueios.", tentarDeNovo: carregarBloqueios});
+    if (falha?.status !== 401) erro(areaDados, {mensagem: "Não conseguimos carregar os bloqueios.", tentarDeNovo: carregarBloqueios});
   }
 }
 
@@ -323,7 +323,7 @@ function excluirBloqueio(bloqueio) {
     carregarBloqueios();
   }, (falha) => {
     mostrar();
-    if (falha?.status !== 401) avisar(falha?.mensagem ?? "Não deu para excluir o bloqueio.");
+    if (falha?.status !== 401) avisar(falha?.mensagem ?? "Não conseguimos excluir o bloqueio.");
   }));
   avisar(`Bloqueio de ${periodo} excluído.`, {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();

@@ -41,7 +41,7 @@ Projeto integrado do **Técnico em Informática, turma 2 TID**.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/readme/imoveis.webp" alt="Imóveis em cartões, com a prontidão e a ocupação de cada um">
+      <img src="docs/readme/imoveis.webp" alt="Imóveis em cartões, com a situação e a ocupação de cada um">
       <p align="center"><sub><b>Imóveis.</b> Quem está pronto, quem está em limpeza e a próxima entrada.</sub></p>
     </td>
     <td width="50%" valign="top">
@@ -77,7 +77,7 @@ Projeto integrado do **Técnico em Informática, turma 2 TID**.
         <li><b>Reservas sem conflito:</b> o sistema recusa datas que se sobrepõem</li>
         <li><b>Limpeza automática:</b> toda reserva já cria a limpeza da saída</li>
         <li><b>Hóspedes</b> com busca por nome ou telefone e cadastro na hora</li>
-        <li><b>Imóveis</b> com prontidão, ocupação e datas bloqueadas</li>
+        <li><b>Imóveis</b> com a situação para a próxima entrada, a ocupação e as datas bloqueadas</li>
         <li><b>Equipe:</b> cadastro, função, senha e desativação</li>
         <li><b>Busca geral</b> no topo (<kbd>Ctrl</kbd> <kbd>K</kbd>) e números do mês</li>
       </ul>
@@ -107,7 +107,7 @@ Projeto integrado do **Técnico em Informática, turma 2 TID**.
 
 <img src="docs/readme/identidade.svg" alt="Os temas Obsidiana e Quartzo, com as gemas de status" width="100%">
 
-A interface segue o sistema **Lapidado**: o administrador usa o tema escuro **Obsidiana**, no computador, e a equipe usa o claro **Quartzo**, no celular. O status de cada coisa aparece como uma gema, sempre com forma e rótulo, para nunca depender só da cor. O prisma (ciano, lilás, rosa e champanhe) fica só na identidade, como na logo. Os títulos usam a **Bodoni Moda**, e o resto, a **Geist**, as duas servidas pelo próprio sistema, que funciona sem internet.
+A interface segue o sistema **Lapidado**: o administrador usa o tema escuro **Obsidiana**, no computador, e a equipe usa o claro **Quartzo**, no celular. O status de cada coisa aparece como uma gema, sempre com forma e rótulo, para nunca depender só da cor. O prisma (ciano, lilás, rosa e champanhe) fica só na identidade, como na logo. Os títulos usam a **Newsreader**, e o resto, a **Geist**, as duas servidas pelo próprio sistema, que funciona sem internet.
 
 Tudo isso está em [DESIGN.md](DESIGN.md), com as cores, os tipos, os componentes e as regras de acessibilidade.
 

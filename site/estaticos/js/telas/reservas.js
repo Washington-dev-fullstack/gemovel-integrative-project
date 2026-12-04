@@ -20,6 +20,7 @@ import {excluirHospede, gavetaHospede, itensDoHospede} from "../gavetas/hospede.
 import {SITUACOES, cancelarReserva, carregarImoveis, gavetaReserva} from "../gavetas/reserva.js";
 import {gavetaTarefa} from "../gavetas/tarefa.js";
 import {ir} from "../nucleo/enderecos.js";
+import {rotuloDoFiltro} from "../nucleo/filtros.js";
 
 const POR_VEZ = 50;
 const ESTADOS_PADRAO = ["futura", "em_curso", "concluida"];
@@ -153,9 +154,10 @@ function montarEstado(painel) {
 
 function rotularFiltros(f) {
   filtroPeriodo.rotular(f.atalho ? ATALHOS.find((a) => a.valor === f.atalho).rotulo : intervalo(f.de, f.ate), f.atalho !== "este");
-  const nomeDoImovel = f.imoveis.length === 1 ? imoveis.find((i) => i.id === f.imoveis[0])?.nome : null;
-  filtroImovel.rotular(!f.imoveis.length ? "Todos" : nomeDoImovel ?? String(f.imoveis.length), f.imoveis.length > 0);
-  filtroEstado.rotular(f.estados.length === 1 ? SITUACOES[f.estados[0]] : String(f.estados.length), !mesmosEstados(f.estados));
+  filtroImovel.rotular(rotuloDoFiltro(f.imoveis, {nomes: (id) => imoveis.find((i) => i.id === id)?.nome, total: imoveis.length,
+    vazio: "Todos"}), f.imoveis.length > 0);
+  filtroEstado.rotular(rotuloDoFiltro(f.estados, {nomes: (e) => SITUACOES[e], total: Object.keys(SITUACOES).length, vazio: "Nenhum",
+    padrao: ESTADOS_PADRAO, rotuloPadrao: "Sem canceladas", nomesAte: 2}), !mesmosEstados(f.estados));
   botaoLimpar.hidden = !filtrosAtivos(f);
 }
 
@@ -240,7 +242,7 @@ async function carregar({forcar = false} = {}) {
     destaque = null;
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(area, {mensagem: "Não deu para carregar as reservas.", tentarDeNovo: () => carregar({forcar: true})});
+    erro(area, {mensagem: "Não conseguimos carregar as reservas.", tentarDeNovo: () => carregar({forcar: true})});
   } finally {
     if (meu === pedido) area.removeAttribute("aria-busy");
   }
@@ -356,7 +358,7 @@ async function carregarHospedes() {
     esconderFaixa(areaHospedes);
     desenharHospedes();
   } catch (falha) {
-    if (falha?.status !== 401) erro(areaHospedes, {mensagem: "Não deu para carregar os hóspedes.", tentarDeNovo: carregarHospedes});
+    if (falha?.status !== 401) erro(areaHospedes, {mensagem: "Não conseguimos carregar os hóspedes.", tentarDeNovo: carregarHospedes});
   }
 }
 

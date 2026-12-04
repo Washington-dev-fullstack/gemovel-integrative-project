@@ -28,6 +28,8 @@
     text-transform: uppercase;
   }
   .palco__nome { position: relative; z-index: 1; }
+  .palco__frase { position: relative; z-index: 1; max-width: 32ch; color: var(--color-text-muted); font-size: var(--text-lg);
+    font-weight: 400; line-height: var(--lh-lg); text-wrap: balance; }
 
   /* O brilho atravessa o nome uma vez ao abrir (Completo e Padrão). */
   @media (prefers-reduced-motion: no-preference) {
@@ -100,10 +102,10 @@
   .entrar__avisos .faixa { margin: 0; }
   .entrar__ajuda { color: var(--color-text-muted); font-size: var(--text-sm); text-align: center; text-wrap: balance; }
 
-  /* Até 1020px: o palco vira uma faixa de 160px com a etiqueta e o nome em 64px. */
+  /* Até 1020px: o palco vira uma faixa de 160px ou mais, com a etiqueta, o nome em 64px e a frase. */
   @media (max-width: 1020px) {
-    .entrar { grid-template-columns: minmax(0, 1fr); grid-template-rows: 160px auto; }
-    .palco { justify-content: center; gap: var(--space-3); padding: var(--space-6); box-shadow: inset 0 -1px 0 var(--color-border); }
+    .entrar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .palco { min-height: 160px; justify-content: center; gap: var(--space-3); padding: var(--space-6); box-shadow: inset 0 -1px 0 var(--color-border); }
     .palco__nome { font-size: 4rem; }
     .palco__gemas, .palco__faixa { display: none; }
     .entrar__lado { align-items: start; padding: var(--space-8) var(--space-4); }

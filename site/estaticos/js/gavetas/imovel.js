@@ -25,7 +25,7 @@ const reservasFuturas = (n) => `${n} ${n === 1 ? "reserva futura" : "reservas fu
 export function prontidaoDe(imovel) {
   if (!imovel.ativo) return html`<span class="pilula">Desativado</span>`;
   const {estado, ate} = imovel.prontidao;
-  if (estado === "hospedes") return html`<span class="pilula pilula--estadia">Hóspedes até ${data(ate)}</span>`;
+  if (estado === "hospedes") return html`<span class="pilula pilula--estadia">Com hóspedes até ${data(ate)}</span>`;
   return chip(ESTADO_DO_CHIP[estado], PRONTIDAO[estado]);
 }
 
@@ -35,14 +35,17 @@ export function fraseOcupacao(imovel, hoje = new Date()) {
   return `${percentual}% de ocupação em ${MES_POR_EXTENSO.format(hoje)} (${noites} de ${noitesMes} noites)`;
 }
 
-/** O medidor de 4px e o percentual, com a frase inteira na dica e no rótulo do medidor. */
-export function medidorDeOcupacao(imovel) {
+/**
+ * O medidor de 4px e o percentual, com a frase inteira na dica e no rótulo do medidor. `comNome` escreve
+ * "23% de ocupação" (no cartão, onde nada mais diz o que é o número; a dica não existe no toque).
+ */
+export function medidorDeOcupacao(imovel, {comNome = false} = {}) {
   const {percentual} = imovel.ocupacao_mes;
   const frase = fraseOcupacao(imovel);
   return html`<span class="ocupacao" data-dica="${frase}">
     <span class="medidor medidor--fino" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percentual}"
       aria-label="${frase}" style="--valor: ${percentual / 100}"><span class="medidor__valor"></span></span>
-    <span class="ocupacao__valor numero" aria-hidden="true">${percentual}%</span></span>`;
+    <span class="ocupacao__valor numero" aria-hidden="true">${percentual}%${comNome ? " de ocupação" : ""}</span></span>`;
 }
 
 /** {dia: "dom, 15 nov", hora: "15:00", quando: "dom, 15 nov · 15:00", hospede: "Ana Souza"} ou null. */
@@ -73,7 +76,7 @@ export function desativarImovel(imovel, {esconder = () => {}, mostrar = () => {}
   const envio = adiarEnvio(({keepalive}) => api.post(`/api/imoveis/${imovel.id}/desativar`, {}, {keepalive})
     .then(depois, (erro) => {
       mostrar();
-      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para desativar o imóvel.");
+      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos desativar o imóvel.");
     }));
   avisar(`${imovel.nome} desativado.`, {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();
@@ -87,7 +90,7 @@ export async function reativarImovel(imovel, {depois = () => {}} = {}) {
     avisar(`${salvo.nome} reativado.`);
     depois(salvo);
   } catch (erro) {
-    if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para reativar o imóvel.");
+    if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos reativar o imóvel.");
   }
 }
 

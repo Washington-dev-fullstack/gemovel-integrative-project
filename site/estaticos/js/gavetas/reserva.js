@@ -53,7 +53,7 @@ export function cancelarReserva(reserva, {esconder = () => {}, mostrar = () => {
   const envio = adiarEnvio(({keepalive}) => api.post(`/api/reservas/${reserva.id}/cancelar`, {}, {keepalive})
     .then(depois, (erro) => {
       mostrar();
-      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não deu para cancelar a reserva.");
+      if (erro?.status !== 401) avisar(erro?.mensagem ?? "Não conseguimos cancelar a reserva.");
     }));
   avisar(`Reserva ${reserva.codigo} cancelada.`, {acao: {rotulo: "Desfazer", fazer: () => {
     envio.desfazer();

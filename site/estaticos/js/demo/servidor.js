@@ -116,7 +116,7 @@ class Validador {
 
   email(campo, valor, obrigatorio = true) {
     const texto = this.texto(campo, valor, 160, obrigatorio)?.toLowerCase() ?? null;
-    if (texto !== null && !this.erros[campo] && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(texto)) this.erro(campo, "E-mail inválido.");
+    if (texto !== null && !this.erros[campo] && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(texto)) this.erro(campo, "Use um e-mail completo, como nome@exemplo.com.");
     return texto;
   }
 
@@ -428,7 +428,7 @@ export function criarServidor(dados, {agora = () => new Date()} = {}) {
     const saida = v.dia("data_saida", corpo.data_saida);
     if (entrada && saida && !(saida > entrada)) v.erro("data_saida", "A saída precisa ser depois da entrada.");
     const pessoas = v.inteiro("num_hospedes", corpo.num_hospedes);
-    if (Number.isInteger(pessoas) && pessoas < 1) v.erro("num_hospedes", "Use pelo menos 1 hóspede.");
+    if (Number.isInteger(pessoas) && pessoas < 1) v.erro("num_hospedes", "A reserva precisa de pelo menos 1 hóspede.");
     const total = v.dinheiro("valor_total", corpo.valor_total, false);
     if (total !== null && total < 0) v.erro("valor_total", "O total não pode ser negativo.");
     const observacoes = v.texto("observacoes", corpo.observacoes, 2000, false);
@@ -532,7 +532,7 @@ export function criarServidor(dados, {agora = () => new Date()} = {}) {
       if (vazio(corpo.senha)) v.erro("senha", PREENCHA);
       v.conferir();
       const u = dados.usuarios.find((x) => x.email === email.toLowerCase());
-      if (!u) throw new Recusa(401, "E-mail ou senha não conferem.");
+      if (!u) throw new Recusa(401, "E-mail ou senha incorretos. Confira e tente de novo.");
       if (!u.ativo) throw new Recusa(403, "Este acesso foi desativado. Fale com quem administra o Gemóvel.");
       dados.sessao = u.id;
       return {usuario: usuarioJson(u)};
@@ -559,7 +559,8 @@ export function criarServidor(dados, {agora = () => new Date()} = {}) {
     ["POST", /^\/api\/imoveis\/(\d+)\/desativar$/, ([id]) => {
       const i = meuImovel(exigir("administrador"), id);
       const futuras = comIndicadores(i).reservas_futuras;
-      if (futuras) throw conflito(futuras === 1 ? "Há 1 reserva futura neste imóvel." : `Há ${futuras} reservas futuras neste imóvel.`);
+      if (futuras) throw conflito(futuras === 1 ? "Há 1 reserva futura neste imóvel. Cancele essa reserva antes de desativar."
+        : `Há ${futuras} reservas futuras neste imóvel. Cancele essas reservas antes de desativar.`);
       i.ativo = false;
       return detalheDoImovel(i);
     }],
@@ -741,9 +742,11 @@ export function criarServidor(dados, {agora = () => new Date()} = {}) {
       const t = minhaTarefa(eu, id);
       const ultimo = historicoDe(t).at(-1);
       const daPraDesfazer = ultimo && ultimo.usuario_id === eu.id && ultimo.status_novo === t.status
-        && ["em_andamento", "concluida"].includes(t.status) && ultimo.status_anterior
-        && segundos(agoraTexto()) - segundos(ultimo.registrado_em) <= SEGUNDOS_PARA_DESFAZER;
+        && ["em_andamento", "concluida"].includes(t.status) && ultimo.status_anterior;
       if (!daPraDesfazer) throw invalido({status: "Não dá mais para desfazer."});
+      if (segundos(agoraTexto()) - segundos(ultimo.registrado_em) > SEGUNDOS_PARA_DESFAZER) {
+        throw invalido({status: "O tempo para desfazer acabou."});
+      }
       t.status = ultimo.status_anterior;
       t.concluida_em = null;
       if (t.status === "pendente") t.iniciada_em = null;

@@ -107,7 +107,7 @@ async function carregar({limpar = false} = {}) {
     } else vazio(lista, {texto: `Nenhuma tarefa em ${data(dia)}.`});
   } catch (falha) {
     if (meu !== pedido || falha?.status === 401) return;
-    erro(lista, {mensagem: "Não deu para carregar suas tarefas.", tentarDeNovo: () => carregar()});
+    erro(lista, {mensagem: "Não conseguimos carregar suas tarefas.", tentarDeNovo: () => carregar()});
   }
 }
 
