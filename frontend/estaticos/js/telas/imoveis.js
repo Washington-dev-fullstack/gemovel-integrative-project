@@ -1,6 +1,7 @@
 // Tela Imóveis (web-admin.md §5 e §10): a lista em tabela ou em cartões, com a prontidão, a ocupação
 // do mês e a próxima entrada de cada imóvel. Os filtros ficam na URL; a vista, no navegador.
 
+import {rotuloDoFiltro} from "../nucleo/filtros.js";
 import {dinheiro, dataCurta} from "../nucleo/formatos.js";
 import {html, renderizar} from "../nucleo/html.js";
 import {abrirGaveta, aoMudar, lerEstado, trocarFiltro, trocarFiltros} from "../nucleo/url.js";
@@ -104,8 +105,8 @@ function montarCidade(painel) {
 }
 
 function rotularFiltros(f) {
-  const nomes = f.prontidao.map((p) => PRONTIDAO[p]);
-  filtroProntidao.rotular(nomes.length === 0 ? "Todas" : nomes.length === 1 ? nomes[0] : String(nomes.length), nomes.length > 0);
+  filtroProntidao.rotular(rotuloDoFiltro(f.prontidao, {nomes: (p) => PRONTIDAO[p], total: Object.keys(PRONTIDAO).length,
+    vazio: "Todas", todos: "Todas", varios: "escolhidas", nomesAte: 2}), f.prontidao.length > 0);
   filtroCidade.rotular(f.cidade ?? "Todas", Boolean(f.cidade));
   botaoCidade.hidden = cidades().length < 2 && !f.cidade;
   botaoLimpar.hidden = !filtrosAtivos(f);

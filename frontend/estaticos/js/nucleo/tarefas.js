@@ -133,7 +133,7 @@ export function linhaDoEstado(tarefa, hoje) {
   }
   if (!tarefa.atrasada) return null;
   return {
-    texto: tarefa.prazo ? `Atrasada · o prazo era ${quando(tarefa.prazo, hoje)}` : `Atrasada · era para ${quando(tarefa.agendada_para, hoje)}`,
+    texto: tarefa.prazo ? `O prazo era ${quando(tarefa.prazo, hoje)}` : `Marcada para ${quando(tarefa.agendada_para, hoje)}`,
     tom: "atrasada",
   };
 }

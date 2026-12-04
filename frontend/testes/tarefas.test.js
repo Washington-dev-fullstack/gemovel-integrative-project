@@ -125,11 +125,11 @@ test("app da equipe: a linha de estado do cartão", () => {
   const hoje = "2026-11-13";
   assert.equal(linhaDoEstado({status: "pendente", atrasada: false}, hoje), null);
   assert.deepEqual(linhaDoEstado({status: "pendente", atrasada: true, agendada_para: "2026-11-13T09:00", prazo: "2026-11-13T12:00"}, hoje),
-    {texto: "Atrasada · o prazo era 12:00", tom: "atrasada"});
+    {texto: "O prazo era 12:00", tom: "atrasada"});
   assert.deepEqual(linhaDoEstado({status: "pendente", atrasada: true, agendada_para: "2026-11-12T09:00", prazo: "2026-11-12T12:00"}, hoje),
-    {texto: "Atrasada · o prazo era qui, 12 nov 12:00", tom: "atrasada"});
+    {texto: "O prazo era qui, 12 nov 12:00", tom: "atrasada"});
   assert.deepEqual(linhaDoEstado({status: "pendente", atrasada: true, agendada_para: "2026-11-13T09:00", prazo: null}, hoje),
-    {texto: "Atrasada · era para 09:00", tom: "atrasada"});
+    {texto: "Marcada para 09:00", tom: "atrasada"});
   assert.deepEqual(linhaDoEstado({status: "em_andamento", atrasada: false, iniciada_em: "2026-11-13T11:05"}, hoje), {texto: "Começou às 11:05", tom: null});
   assert.deepEqual(linhaDoEstado({status: "em_andamento", atrasada: true, iniciada_em: "2026-11-13T11:05"}, hoje),
     {texto: "Começou às 11:05 · atrasada", tom: "atrasada"});
