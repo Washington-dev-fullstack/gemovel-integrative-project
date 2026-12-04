@@ -2,10 +2,10 @@
 
 > Plataforma web para gestão de imóveis de temporada. Quem administra (no computador) cuida de imóveis, reservas, equipe e dos números do mês; a equipe de limpeza e manutenção (no celular, muitas vezes simples) vê e atualiza as próprias tarefas.
 
-- **Situação:** v0.4, aprovada em 11 nov 2026. Maturidade **L1**: este arquivo é a fonte da verdade para desenhar e construir a interface. Quando um valor mudar aqui, mude também nos tokens, e vice-versa.
-- **Valores:** todos provisórios; podem mudar quando as telas reais forem construídas e testadas com a equipe. Saíram dos protótipos descartáveis em `design/exploracoes/` (pôster Lapidado em `index.html`; painel e agenda em `admin.html`) e foram consolidados aqui. O que mudou na consolidação está no Apêndice A; o que o passe premium da v0.4 mudou, no Apêndice B.
-- **Tokens em código:** `frontend/estaticos/css/tokens.css` (v0.4). O `design/exploracoes/tokens.css` ficou como registro da v0.3, só para os protótipos. Folha visual, com o contraste medido ao vivo: `design/exploracoes/sistema.html`.
-- **Histórico:** v0 (5 nov 2026): primeira versão, consolidada dos protótipos e testada na folha visual nos dois temas, nos três níveis de efeito e de 375 a 1440px de largura. v0.1 (7 nov 2026): componentes dos lotes A e B especificados e aprovados (Seção 4); no celular, tocar abre o detalhe e a busca vira um botão (Seção 8); ícones e busca no celular saem das perguntas em aberto (Seção 9). v0.2 (7 nov 2026): telas web do admin aprovadas (`design/telas/web-admin.md`): o modelo das listas e detalhes, as variantes da Busca, do Seletor de período e do Campo, e um estado a menos para desenhar (Seção 4); "Atrasada" sai das perguntas em aberto, resolvida pela regra R7 do banco (Seção 9). v0.3 (8 nov 2026): arquitetura do front-end aprovada (`docs/superpowers/specs/2026-11-08-front-end-design.md`): as fontes ficam no próprio servidor, em `.woff2` com o subconjunto latino (Seção 3), e a hospedagem sai das perguntas em aberto (Seção 9). v0.4 (11 nov 2026): passe premium a partir das referências Taste Skill, Transitions.dev, React Bits e Henrietta Said: neutros quase sem violeta, vidro só no que flutua, menos cartões, prisma só na identidade, movimento mais curto, microinterações novas, luz que segue o ponteiro e a tela Entrar como o momento da marca (Apêndice B).
+- **Situação:** v0.5, aprovada em 4 dez 2026. Maturidade **L1**: este arquivo é a fonte da verdade para desenhar e construir a interface. Quando um valor mudar aqui, mude também nos tokens, e vice-versa.
+- **Valores:** todos provisórios; podem mudar quando as telas reais forem construídas e testadas com a equipe. Saíram dos protótipos descartáveis em `design/exploracoes/` (pôster Lapidado em `index.html`; painel e agenda em `admin.html`) e foram consolidados aqui. O que mudou na consolidação está no Apêndice A; o que o passe premium da v0.4 mudou, no Apêndice B; o que a v0.5 mudou na tipografia e nos textos, no Apêndice C.
+- **Tokens em código:** `frontend/estaticos/css/tokens.css` (v0.5). O `design/exploracoes/tokens.css` ficou como registro da v0.3, só para os protótipos. Folha visual, com o contraste medido ao vivo: `design/exploracoes/sistema.html`.
+- **Histórico:** v0 (5 nov 2026): primeira versão, consolidada dos protótipos e testada na folha visual nos dois temas, nos três níveis de efeito e de 375 a 1440px de largura. v0.1 (7 nov 2026): componentes dos lotes A e B especificados e aprovados (Seção 4); no celular, tocar abre o detalhe e a busca vira um botão (Seção 8); ícones e busca no celular saem das perguntas em aberto (Seção 9). v0.2 (7 nov 2026): telas web do admin aprovadas (`design/telas/web-admin.md`): o modelo das listas e detalhes, as variantes da Busca, do Seletor de período e do Campo, e um estado a menos para desenhar (Seção 4); "Atrasada" sai das perguntas em aberto, resolvida pela regra R7 do banco (Seção 9). v0.3 (8 nov 2026): arquitetura do front-end aprovada (`docs/superpowers/specs/2026-11-08-front-end-design.md`): as fontes ficam no próprio servidor, em `.woff2` com o subconjunto latino (Seção 3), e a hospedagem sai das perguntas em aberto (Seção 9). v0.4 (11 nov 2026): passe premium a partir das referências Taste Skill, Transitions.dev, React Bits e Henrietta Said: neutros quase sem violeta, vidro só no que flutua, menos cartões, prisma só na identidade, movimento mais curto, microinterações novas, luz que segue o ponteiro e a tela Entrar como o momento da marca (Apêndice B). v0.5 (4 dez 2026): a Newsreader substitui a Bodoni nos títulos, com o tamanho óptico automático, porque os filetes finos da Bodoni sumiam no celular; os títulos de grupo do app da equipe saem da caixa alta em mono (Seção 3 e Apêndice C).
 
 ---
 
@@ -32,7 +32,7 @@
 - Apple Liquid Glass (2025): refração e lente nas bordas, só no que flutua.
 - Linear: calma, densidade e teclado em primeiro lugar no tema escuro.
 - Stripe Dashboard: clareza para dinheiro e gráficos sóbrios.
-- Tipografia didone editorial (Bodoni em revistas de moda): o contraste da voz da marca.
+- Serifada de leitura (Newsreader) nos títulos: a voz da marca, firme em qualquer tela.
 - Taste Skill (tasteskill.dev): telas de app com painéis quietos, números alinhados e cor gasta com dado; a lista do que denuncia interface gerada por IA.
 - Transitions.dev: as microinterações (tambor de dígitos, troca de texto com desfoque, menu que abre a partir do botão) e a checagem de movimento.
 - React Bits: a luz que segue o ponteiro e o brilho que passa pelo nome, refeitos em JavaScript puro.
@@ -167,7 +167,7 @@ WCAG 2.x. Na v0.4, cartões, painéis e lateral são sólidos, e a conta é feit
 ## 3. Tipografia
 
 **Famílias** (Google Fonts, licença SIL OFL; em produção, hospedar no próprio servidor com subconjunto latino):
-- **Display (voz da marca):** `"Bodoni Moda", "Bodoni 72", Didot, "Bodoni MT", Georgia, serif`. Variável (tamanho óptico 6–96, peso 400–900); usar peso 500 com tamanho óptico **fixo**: `font-variation-settings: "opsz" var(--opsz-display-lg)` (96) no `display-lg` e no `display-xl`, e `var(--opsz-display)` (72) no `display-md` e no `display-sm`. O automático usaria o corte de texto, mais grosso, e apagaria os filetes finos que dão o brilho de pedra lapidada.
+- **Display (voz da marca):** `Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`. Variável no tamanho óptico (6–72), numa instância só de peso 500: `frontend/estaticos/fontes/newsreader-latin-opsz-500-normal.woff2`, o mesmo arquivo no admin e no app da equipe. Tamanho óptico **automático** (`font-optical-sizing: auto`): o navegador escolhe o corte pelo tamanho em px, e um título de 28px usa um desenho mais firme que o nome de 96px. Nunca fixe o corte com `font-variation-settings: "opsz"`: o corte de cartaz num título pequeno afina os filetes até sumirem no celular, o defeito que tirou a Bodoni.
 - **Interface e números:** `Geist, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. Variável; pesos 400, 500 e 600.
 - **Mono (horários, códigos, micro-rótulos):** `"Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace`. Pesos 400–500.
 
@@ -185,10 +185,10 @@ WCAG 2.x. Na v0.4, cartões, painéis e lateral são sólidos, e a conta é feit
 | `num-md` | 28px · 1.75rem | Geist 600 | 1 | −0.03em | valor na gaveta, contadores |
 | `num-lg` | 32px · 2rem | Geist 600 | 1 | −0.035em | valores de KPI, contagens do "Hoje" |
 | `num-xl` | 52px · 3.25rem (44px no celular) | Geist 600 | 1 | −0.045em | número herói (receita do mês) |
-| `display-sm` | 28px · 1.75rem | Bodoni Moda 500 | 1.05 | −0.02em | títulos de bloco ("Hoje") |
-| `display-md` | 32px · 2rem | Bodoni Moda 500 | 1.05 | −0.025em | título de seção, título da gaveta, título da página no celular |
-| `display-lg` | 42px · 2.625rem | Bodoni Moda 500 | 1 | −0.035em | título da página no computador |
-| `display-xl` | 96px · 6rem (64px no celular) | Bodoni Moda 500 | 0.95 | −0.035em | o nome "Gemóvel" na tela Entrar, e só lá |
+| `display-sm` | 28px · 1.75rem | Newsreader 500 | 1.1 | −0.01em | títulos de bloco ("Hoje") |
+| `display-md` | 32px · 2rem | Newsreader 500 | 1.1 | −0.015em | título de seção, título da gaveta, título da página no celular |
+| `display-lg` | 42px · 2.625rem | Newsreader 500 | 1.05 | −0.02em | título da página no computador |
+| `display-xl` | 96px · 6rem (64px no celular) | Newsreader 500 | 0.95 | −0.025em | o nome "Gemóvel" na tela Entrar, e só lá |
 
 **Regras:**
 - **Algarismos:** tabulares (`font-variant-numeric: tabular-nums`) em tabelas, agenda, eixos, horários e KPIs. Proporcionais só dentro de texto corrido.
@@ -198,9 +198,9 @@ WCAG 2.x. Na v0.4, cartões, painéis e lateral são sólidos, e a conta é feit
   - Nos KPIs, sem centavos: "R$ 12.340".
   - Abreviado quando faltar espaço: "R$ 12,3 mil".
   - Na gaveta, com centavos.
-- **Bodoni:** só em títulos de 28px ou mais. Nunca em números, tabelas, rótulos ou botões. Itálico 400 só para uma palavra de ênfase.
+- **Newsreader:** só em títulos de 28px ou mais e no nome "Gemóvel" a partir de 18px. Nunca em números, tabelas, rótulos ou botões. Sem itálico: o arquivo traz só o peso 500 reto.
 - **Mono:** para horários ("15:00"), códigos e micro-rótulos em caixa alta. Nunca em parágrafos.
-- **App da equipe:** carrega Geist (400–600) e uma única instância de Bodoni (500, latino). No nível Leve, aceita a serifada do sistema.
+- **App da equipe:** carrega Geist (400–600) e a mesma Newsreader 500 do admin (latino). No nível Leve, aceita a serifada do sistema. Os títulos de grupo ("Atrasadas", "Em andamento", "Pendentes", "Concluídas") usam Geist 600 de 13px, sem caixa alta, em `color-text-muted`: no celular, caixa alta pequena é o que mais custa a ler. O admin mantém as sobrelinhas em mono.
 - **Hospedagem:** os arquivos `.woff2` ficam no próprio servidor, só com o subconjunto latino (cobre os acentos do português), com `font-display: swap`. Nada vem do Google Fonts: a interface funciona sem internet.
 
 ---
@@ -408,7 +408,7 @@ Lote B, por peça: navegação `--nav-w`, `--nav-rail-w`, `--nav-item-h`, `--nav
 ### Evite
 - Âmbar, esmeralda, rubi ou safira para categorias, séries de gráfico ou enfeite: são reservados para estado e dado.
 - Mais de duas camadas de vidro empilhadas, ou vidro sem conteúdo atrás.
-- Bodoni em números, tabelas, rótulos, botões ou abaixo de 28px.
+- Newsreader em números, tabelas, rótulos, botões ou abaixo de 28px (o nome "Gemóvel" pode ir até 18px).
 - "Check-in", "check-out", "booking" e "alocação" na interface: use "entrada", "saída" e "reserva".
 - Animar `width`, `height`, `top` ou `left`. Usar quique ou elástico fora das exceções da Seção 10. Laços infinitos no app da equipe.
 - Esconder informação essencial atrás do hover.
@@ -462,7 +462,7 @@ Lote B, por peça: navegação `--nav-w`, `--nav-rail-w`, `--nav-item-h`, `--nav
 - Status = pendente, em andamento, concluída, atrasada, sempre com a mesma forma de gema e a mesma cor (Seção 2.4). "Atrasada" não é gravada: é calculada na hora pela regra R7 do banco (não concluída e com o prazo vencido; sem prazo, vale o horário agendado).
 - Ação primária = superfície inversa.
 - Texto ≥4,5:1; texto grande, ícones e bordas de controle ≥3:1, medidos no pior ponto do vidro.
-- Bodoni só a partir de 28px.
+- Newsreader só a partir de 28px, e no nome a partir de 18px.
 - Todo hover tem equivalente por toque e por teclado; todo gráfico tem tabela.
 - `prefers-reduced-motion` tira todo deslocamento; `prefers-reduced-transparency` tira todo vidro.
 
@@ -585,3 +585,15 @@ Referências: Taste Skill, Transitions.dev, React Bits e Henrietta Said (Seção
 | (não havia) | luz que segue o ponteiro nos cartões de imóvel e de pessoa | o "luminoso" vira luz de verdade, sem cor |
 | Entrar num cartão de vidro centrado; fundo animado em todo o admin | tela Entrar dividida, com o palco da marca (`display-xl`, gemas, brilho no nome, faixa corrida); a página 404 com a gema rachada; o painel com o fundo parado | a marca ganha um lugar próprio, e o instrumento fica quieto |
 | (não havia) | nenhum travessão nos textos da interface; nada de `transition: all`; os 8 estados, o teclado, o contraste e as três larguras conferidos antes de dar uma tela por pronta | regras contra as marcas de interface gerada e a favor do acabamento |
+
+## Apêndice C — O que a v0.5 mudou (tipografia e textos, 4 dez 2026)
+
+Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Onde a Parte 1, os apêndices anteriores ou `design/telas/` ainda falarem em Bodoni, tamanho óptico fixo ou títulos de grupo em mono, vale esta versão.
+
+| Antes (v0.4) | Agora (v0.5) | Por quê |
+|---|---|---|
+| Bodoni Moda 500 nos títulos, com o tamanho óptico fixo em 96 (`display-lg` e `display-xl`) e 72 (`display-sm` e `display-md`); três arquivos de fonte | Newsreader 500 com o tamanho óptico automático (6 a 72); um arquivo só, de cerca de 60 KB, no admin e no app da equipe | os filetes finos da Bodoni sumiam no celular, a começar pelo "Gemóvel" da tela Entrar; a Newsreader foi desenhada para ler na tela e engrossa o traço nos tamanhos pequenos |
+| espaçamento de −0.02em a −0.035em; altura de linha de 0.95 a 1.05 | espaçamento de −0.01em a −0.025em; altura de linha de 0.95 a 1.1 | a Newsreader tem menos contraste, e o aperto da Bodoni encostaria as letras |
+| o "Gemóvel" de 18px no topo do app da equipe, contra a regra dos 28px | a regra admite o nome a partir de 18px; os títulos continuam a partir de 28px | o nome é marca, não título; os outros usos pequenos seguem proibidos |
+| títulos de grupo do app da equipe em Geist Mono de 11px, caixa alta | Geist 600 de 13px, sem caixa alta, em `color-text-muted` | caixa alta pequena é o que mais custa a ler no celular |
+| classe `.enfase` (itálico 400) | sai | nenhuma tela a usava, e o arquivo novo não tem itálico |

@@ -42,7 +42,7 @@
   --color-on-prisma: var(--neutral-900);
 
   /* Tipografia */
-  --font-display: "Bodoni Moda", "Bodoni 72", Didot, "Bodoni MT", Georgia, serif;
+  --font-display: Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-ui: Geist, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --text-2xs: .6875rem;  --lh-2xs: 1.3;   /* 11px, mono em caixa alta */
@@ -66,12 +66,10 @@
   --track-num-md: -.03em;
   --track-num-lg: -.035em;
   --track-num-xl: -.045em;
-  --track-display-sm: -.02em;
-  --track-display-md: -.025em;
-  --track-display-lg: -.035em;
-  --track-display-xl: -.035em;
-  --opsz-display-lg: 96;                  /* display-lg e display-xl */
-  --opsz-display: 72;                     /* display-sm e display-md */
+  --track-display-sm: -.01em;
+  --track-display-md: -.015em;
+  --track-display-lg: -.02em;
+  --track-display-xl: -.025em;
 
   /* Espaço (base 4px) */
   --space-0-5: 2px;
