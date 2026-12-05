@@ -156,7 +156,7 @@ A caixa de seleção tem os cantos cortados em 20% do lado (4px em 20px), a mesm
 | Tabela de dados | listas densas: cabeçalho preso, ordenar por coluna, a linha abre o detalhe, menu na ponta; no celular vira cartões | **novo** (a tabela equivalente dos gráficos é a base) | F1–F4 |
 | Abas | dividir um detalhe ("Reservas · Tarefas · Dados"; "Hoje · Próximas") | **novo** | F1 · F5 |
 | Menu de ações | ações de uma linha ou cartão (Editar, Excluir) e o menu da conta | **novo** | F1–F4 · Contas |
-| Cartão de imóvel | prontidão ("Pronto", "Limpando", "Em curso"), ocupação do mês, próxima entrada | **novo** | F1 |
+| Cartão de imóvel | situação ("Pronto", "Limpando", "Em curso"), ocupação do mês, próxima entrada | **novo** | F1 |
 | Cartão de pessoa | função, telefone, tarefas de hoje em fila de gemas | **novo** | F4 |
 | Avanço de estado | levar a tarefa ao próximo estado (detalhe abaixo) | **novo** · assinatura | F5 |
 | Atividade recente | quem fez o quê e quando ("Cida concluiu a limpeza da Casa da Praia · 10:42") | **novo** | F6 |

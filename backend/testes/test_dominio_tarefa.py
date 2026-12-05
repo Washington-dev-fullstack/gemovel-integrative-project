@@ -113,6 +113,8 @@ class TestDesfazer(unittest.TestCase):
         t, cida = nova_tarefa(funcionario_id=3), novo_funcionario()
         h = t.iniciar(cida)
         self.recusa(t, h, novo_admin(), h.registrado_em)
+        # Quem nunca pôde desfazer não lê que o tempo acabou, mesmo depois do prazo.
+        self.recusa(t, h, novo_admin(), h.registrado_em + timedelta(seconds=11))
         self.assertEqual(t.status, StatusTarefa.EM_ANDAMENTO)
 
     def test_desfazer_depois_de_10s_recusa(self):

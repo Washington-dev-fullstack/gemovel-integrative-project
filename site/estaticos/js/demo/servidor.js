@@ -155,13 +155,13 @@ class Validador {
   }
 
   // Dia "AAAA-MM-DD", momento "AAAA-MM-DDTHH:MM" e horário "HH:MM", como o Leitor das rotas lê.
-  formato(campo, valor, padrao, obrigatorio = true) {
+  formato(campo, valor, padrao, obrigatorio = true, frase = "Valor inválido.") {
     if (vazio(valor)) {
       if (obrigatorio) this.erro(campo, PREENCHA);
       return null;
     }
     if (!padrao.test(valor)) {
-      this.erro(campo, "Valor inválido.");
+      this.erro(campo, frase);
       return null;
     }
     return valor;
@@ -177,7 +177,7 @@ class Validador {
   }
 
   horario(campo, valor) {
-    return this.formato(campo, valor, /^\d{2}:\d{2}$/);
+    return this.formato(campo, valor, /^([01]\d|2[0-3]):[0-5]\d$/, true, "Use um horário como 15:00.");
   }
 
   conferir(prefixo = "") {

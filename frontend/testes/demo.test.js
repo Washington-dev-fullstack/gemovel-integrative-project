@@ -117,7 +117,11 @@ test("demo: começar e desfazer em até 10s; depois disso, não dá mais", () =>
   assert.equal(s.responder("POST", "/api/tarefas/1/desfazer", {}).corpo.erro.campos.status, "Não dá mais para desfazer.");
   s.responder("POST", "/api/tarefas/1/estado", {status: "em_andamento"});
   s.passar(11);
-  const tarde = s.responder("POST", "/api/tarefas/1/desfazer", {});
+  // Quem nunca pôde desfazer não lê que o tempo acabou, mesmo depois do prazo.
+  entrar(s, "marina@gemovel.test");
+  assert.equal(s.responder("POST", "/api/tarefas/1/desfazer", {}).corpo.erro.campos.status, "Não dá mais para desfazer.");
+  entrar(s, "cida@gemovel.test");
+  const tarde =s.responder("POST", "/api/tarefas/1/desfazer", {});
   assert.equal(tarde.status, 422);
   assert.equal(tarde.corpo.erro.campos.status, "O tempo para desfazer acabou.");
 });
@@ -143,6 +147,14 @@ test("demo: campos obrigatórios dão 422 com uma frase por campo", () => {
   assert.equal(corpo.erro.mensagem, "Confira os campos destacados.");
   assert.equal(corpo.erro.campos.nome, "Preencha este campo.");
   assert.equal(corpo.erro.campos.valor_diaria, "Preencha este campo.");
+});
+
+test("demo: horário malformado dá a mesma frase do Flask", () => {
+  const s = servidor();
+  entrar(s, "marina@gemovel.test");
+  const {status, corpo} = s.responder("POST", "/api/imoveis", {horario_entrada: "3h"});
+  assert.equal(status, 422);
+  assert.equal(corpo.erro.campos.horario_entrada, "Use um horário como 15:00.");
 });
 
 test("demo: a visão geral soma as noites do mês e lista o que precisa de atenção", () => {

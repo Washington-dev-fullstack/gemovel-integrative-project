@@ -93,7 +93,7 @@ Diz onde a pessoa está e qual é a ação principal da página. Já existe, mas
 | Variante | Título | Linha de contexto | Ações |
 |---|---|---|---|
 | Área (lista) | `display-lg` (`display-md` no celular): "Reservas" | `text-sm`, `color-text-muted`: "nov 2026 · 16 reservas" | uma primária ("Nova reserva") + até duas secundárias; o resto no menu "Mais ações" |
-| Detalhe | `display-md`: "Casa do Lago" + chip de prontidão | "IMV-003 · Centro, Gramado · Diária R$ 450" (código em mono) | "Editar" (secundário) + menu de ações |
+| Detalhe | `display-md`: "Casa do Lago" + chip de situação | "IMV-003 · Centro, Gramado · Diária R$ 450" (código em mono) | "Editar" (secundário) + menu de ações |
 | Saudação (equipe) | `display-md`: "Bom dia, Cida" | "qua, 5 nov · 3 tarefas hoje" | nenhuma; a ação fica nos cartões |
 
 **Regras**
@@ -170,7 +170,7 @@ Acha imóvel, hóspede ou reserva de qualquer tela do admin. Hoje existe só o c
 **Estados**
 - Carregando: um indicador no fim do campo. Os resultados antigos ficam até chegarem os novos.
 - Sem resultado: "Nada encontrado para "casa do lgo". Confira a grafia ou busque pelo código, como IMV-003."
-- Erro: "Não deu para buscar agora." + "Tentar de novo".
+- Erro: "Não conseguimos buscar agora." + "Tentar de novo".
 
 **Teclado**
 - ↓ ↑ andam pelos resultados, pulando os títulos dos grupos.
@@ -390,13 +390,13 @@ A tarefa em forma de cartão. No app da equipe ele é grande (já está no pôst
 
 ### 10. Cartão de imóvel
 
-A lista de imóveis em grade (F1): prontidão, ocupação do mês e próxima entrada.
+A lista de imóveis em grade (F1): situação, ocupação do mês e próxima entrada.
 
 ```
 ┌─────────────────────────────────────┐
 │ Casa do Lago                      ⋯ │  text-md 600 + menu de ações
 │ IMV-003 · Centro, Gramado           │  código em mono + local
-│ ◆ Pronto                            │  chip de prontidão
+│ ◆ Pronto                            │  chip de situação
 │ ━━━━━━━━━━━━━━━━━━━━━━──────  78%   │  medidor de 4px + valor
 │ Próxima entrada · qui, 6 nov        │
 │ 15:00 · Mariana Costa               │
@@ -404,7 +404,7 @@ A lista de imóveis em grade (F1): prontidão, ocupação do mês e próxima ent
 └─────────────────────────────────────┘
 ```
 
-**Prontidão:** calculada a partir das reservas e das tarefas.
+**Situação:** calculada a partir das reservas e das tarefas.
 
 | Situação | Como aparece |
 |---|---|
@@ -489,7 +489,7 @@ A peça assinatura do app da equipe: leva a tarefa para o próximo estado com um
 
 **Esqueceu de começar?** Dois toques seguidos resolvem: "Começar", depois "Concluir". Não há atalho para pular uma etapa; a peça fica mais simples e o histórico registra as duas.
 
-**Se falhar:** a gema não muda, o botão volta ao normal e o cartão mostra uma faixa de aviso: "Não deu para salvar. Confira a internet." + "Tentar de novo".
+**Se falhar:** a gema não muda, o botão volta ao normal e o cartão mostra uma faixa de aviso: "Não conseguimos salvar. Confira a internet." + "Tentar de novo".
 
 **Foco e leitor de tela**
 - **Em andamento:** o foco fica no botão, que agora diz "Concluir limpeza". A região viva anuncia "Limpeza da Casa da Praia em andamento".

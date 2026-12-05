@@ -1,7 +1,7 @@
 # Tipografia e textos: Newsreader nos títulos e revisão do microtexto
 
 - **Data:** 4 dez 2026
-- **Situação:** proposta; espera o sim da dupla, porque muda o `DESIGN.md` (v0.4 para v0.5).
+- **Situação:** aprovada pelo Washington em 4 dez 2026 e aplicada (`DESIGN.md` v0.5).
 - **Pedido:** Washington, em 4 dez 2026: trocar a fonte dos títulos, que tem partes finas e dificulta a leitura no celular, e deixar os textos à altura do sistema, da proposta e da interface.
 
 ## 1. Por que

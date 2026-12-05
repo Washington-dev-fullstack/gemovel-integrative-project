@@ -19,7 +19,7 @@ test("os títulos usam a Newsreader, com reserva serifada, no admin e no app da 
 test("nenhuma folha de estilo fixa o eixo opsz nem cita a Bodoni", () => {
   for (const folha of arquivos(new URL("css/", ESTATICOS), ".css")) {
     const css = ler(new URL(`css/${folha}`, ESTATICOS));
-    for (const proibido of [/[^\n]*("opsz"|--opsz-)[^\n]*/, /[^\n]*bodoni[^\n]*/i]) {
+    for (const proibido of [/[^\n]*(["']opsz["']|--opsz-)[^\n]*/, /[^\n]*bodoni[^\n]*/i]) {
       const linha = css.match(proibido)?.[0];
       assert.equal(linha, undefined, `${folha}: ${linha?.trim()}`);
     }

@@ -253,7 +253,7 @@ Esta seção é o índice. As regras comuns a todas as peças (estados, tamanhos
 | Linha de lista | gema ou avatar, título, metadados, valor ou ação | compacta (40px, admin) · confortável (≥56px, equipe e celular); grupos por dia | especificado |
 | Atividade recente | quem fez o quê e quando | vem do histórico das tarefas; 8 no cartão, 50 na gaveta "Ver histórico" | especificado |
 | Cartão de tarefa | a tarefa do dia | grande no celular (por estado; ação principal de 48px) · compacto no admin, com menu | especificado |
-| Cartão de imóvel | prontidão, próxima entrada e diária | prontidão: "Hóspedes até…", "Limpeza pendente", "Limpando", "Pronto", "Limpeza atrasada"; menu com Editar, Bloquear datas e Desativar; luz que segue o ponteiro (só com mouse) | especificado |
+| Cartão de imóvel | situação, próxima entrada e diária | situação: "Com hóspedes até…", "Limpeza pendente", "Limpando", "Pronto", "Limpeza atrasada"; menu com Editar, Bloquear datas e Desativar; luz que segue o ponteiro (só com mouse) | especificado |
 | Cartão de pessoa | função, telefone e tarefas de hoje em fila de gemas | situação agora ("Agora: limpando…", "Próxima: 14:00…", "Dia livre"); telefone com link de WhatsApp; menu com Nova tarefa, Editar e Desativar; luz que segue o ponteiro (só com mouse) | especificado |
 | Avanço de estado | levar a tarefa ao próximo estado; assinatura do app da equipe | botão de 48px na largura toda ("Começar limpeza" → "Concluir limpeza"); a gema se lapida; aviso com "Desfazer" por 10s | especificado |
 | Menu de ações | ações de uma linha ou cartão, e o menu da conta | menu do item (ações destrutivas por último, em rubi) · menu da conta (Efeitos visuais, Sair); abre a partir do botão que o chamou; no celular, folha inferior | especificado |
@@ -593,7 +593,7 @@ Referências: Taste Skill, Transitions.dev, React Bits e Henrietta Said (Seção
 
 ## Apêndice C — O que a v0.5 mudou (tipografia e textos, 4 dez 2026)
 
-Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Onde a Parte 1, os apêndices anteriores ou `design/telas/` ainda falarem em Bodoni, tamanho óptico fixo, títulos de grupo em mono ou nos textos que a tabela abaixo troca, vale esta versão.
+Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Onde a Parte 1, os apêndices anteriores, `design/componentes/` ou `design/telas/` ainda falarem em Bodoni, tamanho óptico fixo, títulos de grupo em mono ou nos textos que a tabela abaixo troca, vale esta versão.
 
 | Antes (v0.4) | Agora (v0.5) | Por quê |
 |---|---|---|
@@ -603,4 +603,5 @@ Proposta: `docs/superpowers/specs/2026-12-04-tipografia-e-textos-design.md`. Ond
 | títulos de grupo do app da equipe em Geist Mono de 11px, caixa alta | Geist 600 de 13px, sem caixa alta, em `color-text-muted` | caixa alta pequena é o que mais custa a ler no celular |
 | classe `.enfase` (itálico 400) | sai | nenhuma tela a usava, e o arquivo novo não tem itálico |
 | erros "Não deu para carregar a agenda."; filtros só com o número ("Estado: 3"); "23%" sozinho no cartão; "Prontidão"; "Próx. entrada" | "Não conseguimos carregar a agenda."; "Estado: Sem canceladas", "Imóvel: 2 escolhidos"; "23% de ocupação"; "Situação"; "Próxima entrada"; mensagens da API que dizem como resolver ("E-mail ou senha incorretos. Confira e tente de novo.") | linguagem simples (ISO 24495-1): frase curta, palavra comum, voz do sistema; a dica de passar o mouse não existe no toque |
+| pílula "Hóspedes até {data}" no cartão de imóvel e no Hoje da Visão geral | "Com hóspedes até {data}" | "Hóspedes até" sozinho não diz que o imóvel está ocupado |
 | tela Entrar: o selo "Gestão de temporada" e nada que diga o que o sistema faz | o selo "Aluguel por temporada" e a frase "Reservas, limpeza e equipe no mesmo lugar." abaixo do nome | quem chega entende o que é o Gemóvel antes de entrar |

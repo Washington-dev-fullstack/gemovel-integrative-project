@@ -49,3 +49,8 @@ test("filtro de situação: as palavras no feminino", () => {
   assert.equal(situacao(["hospedes", "limpando", "pronto"]), "3 escolhidas");
   assert.equal(situacao(Object.keys(PRONTIDAO)), "Todas");
 });
+
+test("filtro de imóvel: com um escolhido sem nome, nunca diz Todos, mesmo alcançando o total", () => {
+  assert.equal(imovel([99], 1), "1 escolhido");
+  assert.equal(imovel([3, 99], 2), "2 escolhidos");
+});

@@ -56,7 +56,7 @@ function filtros() {
   const f = lerEstado().filtros;
   const valido = ehData(f.de) && ehData(f.ate) && f.de <= f.ate;
   const {de, ate} = valido ? {de: f.de, ate: f.ate} : mes(0);
-  const estados = f.estado === undefined ? ESTADOS_PADRAO : f.estado.split(",").filter((e) => e in SITUACOES);
+  const estados = f.estado === undefined ? ESTADOS_PADRAO : [...new Set(f.estado.split(",").filter((e) => e in SITUACOES))];
   return {
     de, ate, estados,
     atalho: ATALHOS.find((a) => mes(a.desloca).de === de && mes(a.desloca).ate === ate)?.valor ?? null,

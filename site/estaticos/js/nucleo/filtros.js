@@ -15,6 +15,6 @@ export function rotuloDoFiltro(escolhidos, {nomes, total, vazio, padrao, rotuloP
   if (rotuloPadrao && padrao?.length === unicos.length && padrao.every((valor) => unicos.includes(valor))) return rotuloPadrao;
   const rotulos = unicos.map(nomes);
   if (unicos.length <= nomesAte && rotulos.every(Boolean)) return LISTA.format(rotulos);
-  if (total > 0 && unicos.length >= total) return todos;
+  if (total > 0 && unicos.length >= total && rotulos.every(Boolean)) return todos;
   return `${unicos.length} ${unicos.length === 1 ? varios.replace(/s$/, "") : varios}`;
 }
