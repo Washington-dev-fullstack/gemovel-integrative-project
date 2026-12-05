@@ -220,6 +220,7 @@ function desenhar() {
 
 async function carregar({forcar = false} = {}) {
   const f = filtros();
+  rotularFiltros(f); // os botões seguem a URL já no carregamento, e continuam certos se a carga falhar
   const chave = `${f.de}|${f.ate}`;
   if (!forcar && lista && chave === chaveCarregada) {
     desenhar();

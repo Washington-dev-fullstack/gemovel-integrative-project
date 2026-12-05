@@ -30,6 +30,12 @@ class TestPaginas(CasoApi):
                 r = self.cliente.get(caminho)
                 self.assertEqual((r.status_code, r.mimetype), (200, "text/html"))
 
+    def test_reservas_abre_com_o_rotulo_do_estado_padrao(self):
+        # O botão já nasce com o filtro padrão: no carregamento, e se a carga falhar, nunca "Estado: 3".
+        self.entrar("marina@gemovel.test")
+        pagina = self.cliente.get("/reservas").get_data(as_text=True)
+        self.assertIn('data-filtro="estado">Estado: <span class="filtro__valor">Sem canceladas</span>', pagina)
+
     def test_perfil_errado_vai_para_o_proprio_painel(self):
         self.entrar("cida@gemovel.test")
         self.assertEqual(self.cliente.get("/reservas").headers["Location"], "/minhas-tarefas")
